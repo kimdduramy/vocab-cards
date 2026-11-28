@@ -1,5 +1,9 @@
 {
   "decks": [
-    { "id": "sample", "title": "예시 덱 (실제 단어로 바꿀 것)", "file": "decks/sample.json" }
+    {
+      "id": "2026-10-g2",
+      "title": "고2 2026년 10월 모의고사",
+      "file": "decks/2026-10-g2.json"
+    }
   ]
 }
