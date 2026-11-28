@@ -116,7 +116,26 @@ function route() {
   }
 }
 
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('서비스 워커 등록 실패', e));
+  // 새 버전이 설치되면 알려 준다 (처음 설치할 때는 알리지 않는다)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || document.querySelector('.update-bar')) return;
+    const bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'update-bar';
+    bar.textContent = '새 버전이 준비됐어요. 눌러서 새로 고침';
+    bar.onclick = () => location.reload();
+    document.body.append(bar);
+  });
+  // 기기가 저장 공간을 정리할 때 진행 상황이 지워지지 않게 요청한다
+  navigator.storage?.persist?.().catch(() => {});
+}
+
 async function init() {
+  registerServiceWorker();
   if (!store.settings.seed) store.saveSettings({ seed: newSeed() });
   try {
     await ctx.reloadDecks();

@@ -329,3 +329,20 @@ main {
 output { font-weight: 700; color: var(--accent); margin-left: 4px; }
 
 .empty { text-align: center; padding: 48px 0; }
+
+.update-bar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  max-width: 528px;
+  margin: 0 auto;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
