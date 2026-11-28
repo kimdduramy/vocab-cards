@@ -28,13 +28,13 @@ export function renderHome(el, ctx) {
       .map((s, i) => {
         const ids = s.ids.filter((id) => ctx.byId.has(id));
         const uc = ids.filter(isUnknown).length;
-        const f = Math.min(s.pos.flash || 0, ids.length);
+        const fl = flashProgress(s.pos.flash, ids.length);
         const t = Math.min(s.pos.type || 0, ids.length);
         return `
         <li class="set">
           <div class="set-head"><strong>세트 ${i + 1}</strong><span class="muted">${ids.length}장 · 지금 모름 ${uc}</span></div>
           <div class="set-modes">
-            <a class="mode" href="#/flash/${i}"><span>카드</span><span class="muted">${f} / ${ids.length}</span><i style="--p:${ids.length ? f / ids.length : 0}"></i></a>
+            <a class="mode" href="#/flash/${i}"><span>카드</span><span class="muted">${fl.label}</span><i style="--p:${fl.ratio}"></i></a>
             <a class="mode" href="#/type/${i}"><span>입력</span><span class="muted">${t} / ${ids.length}</span><i style="--p:${ids.length ? t / ids.length : 0}"></i></a>
           </div>
         </li>`;
@@ -54,3 +54,12 @@ export function renderHome(el, ctx) {
   });
 }
 
+
+/** 카드 모드 진행: 라운드가 있으면 "2R 3 / 8"처럼 보여 준다 */
+function flashProgress(pos, n) {
+  if (!pos || typeof pos !== 'object') return { label: `0 / ${n}`, ratio: 0 };
+  if (pos.finished) return { label: '완료', ratio: 1 };
+  const q = pos.queue?.length || n;
+  const i = Math.min(pos.i || 0, q);
+  return { label: `${pos.round > 1 ? `${pos.round}R ` : ''}${i} / ${q}`, ratio: q ? i / q : 0 };
+}
