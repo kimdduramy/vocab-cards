@@ -12,7 +12,6 @@ export const DEFAULT_SETTINGS = {
   setSize: 25,
   unknownRatio: 0.3,
   allowRepeat: true,
-  autoUnknownOnWrong: true,
   seed: 0,
   updatedAt: 0, // 동기화할 때 설정 전체를 비교하는 기준
 };

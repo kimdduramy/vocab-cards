@@ -25,10 +25,6 @@ export function renderSettings(el, ctx) {
           <input type="range" name="unknownRatio" min="10" max="100" step="5" value="${pct}"></label>
         <label class="check"><input type="checkbox" name="allowRepeat" ${s.allowRepeat ? 'checked' : ''}> 모름 칸이 남으면 모름 단어를 다른 세트에 한 번 더 넣기</label>
       </fieldset>
-      <fieldset>
-        <legend>입력 모드</legend>
-        <label class="check"><input type="checkbox" name="autoUnknownOnWrong" ${s.autoUnknownOnWrong ? 'checked' : ''}> 틀리면 자동으로 모름 ★ 표시</label>
-      </fieldset>
       <button class="btn primary wide" type="submit">저장</button>
       <p class="muted center" id="msg" role="status"></p>
     </form>`;
@@ -52,7 +48,6 @@ export function renderSettings(el, ctx) {
       setSize: clamp(form.setSize.value, 1, 200, 25),
       unknownRatio: Number(form.unknownRatio.value) / 100,
       allowRepeat: form.allowRepeat.checked,
-      autoUnknownOnWrong: form.autoUnknownOnWrong.checked,
     };
     const decksChanged = decks.slice().sort().join() !== s.decks.slice().sort().join();
     const setChanged = decksChanged || SET_KEYS.some((k) => patch[k] !== s[k]);

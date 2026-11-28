@@ -53,7 +53,6 @@ export function renderTyping(el, ctx, idx) {
           ? `<div class="result ${result.ok ? 'ok' : 'bad'}" role="status">
                <strong>${result.ok ? '정답!' : '틀렸어요'}</strong>
                <span>정답: <b>${esc(w.surface)}</b>${others.length ? ` · 또는 ${others.map(esc).join(', ')}` : ''}</span>
-               ${!result.ok && store.settings.autoUnknownOnWrong ? '<span class="muted small">모름 ★으로 표시했어요</span>' : ''}
              </div>`
           : ''
       }
@@ -85,9 +84,8 @@ export function renderTyping(el, ctx, idx) {
         store.bump(w, 'right'); // 정답이어도 상태는 바꾸지 않는다
         score.right++;
       } else {
-        store.bump(w, 'wrong');
+        store.bump(w, 'wrong'); // ★는 사용자가 직접 누를 때만 바뀐다
         score.wrong++;
-        if (store.settings.autoUnknownOnWrong) store.setStatus(w, 'unknown');
       }
       result = { ok, input: value };
       draw();

@@ -6,15 +6,16 @@ const STRIP = 52; // 커버를 내렸을 때 남는 띠 높이
 
 // 넘기는 방식
 // - 아래 절반은 커버로 뜻을 가린다. 커버를 아래로 끌어내리면(또는 탭하면) 뜻이 보인다.
-// - 왼쪽으로 밀면 다음 카드. 커버를 내린 채 넘기면 앎, 덮은 채 넘기면 모름.
-// - 세트를 한 바퀴 돌면 모름으로 넘긴 단어만 모아 다음 라운드를 한다.
+// - 왼쪽으로 밀면 다음 카드. 커버를 내린 채 넘기면 통과, 덮은 채 넘기면 다음 라운드에 다시 나온다.
+// - 세트를 한 바퀴 돌면 덮은 채 넘긴 단어만 모아 다음 라운드를 한다.
+// - 넘기는 방식은 라운드에만 쓴다. ★(모름 표시)는 사용자가 직접 누를 때만 바뀐다.
 export function renderFlashcard(el, ctx, idx) {
   const set = ctx.getSet(idx);
   if (!set) return ctx.go('#/');
   const { store } = ctx;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const fresh = () => ({ round: 1, queue: set.ids.slice(), i: 0, results: {}, manual: {}, finished: false });
+  const fresh = () => ({ round: 1, queue: set.ids.slice(), i: 0, results: {}, finished: false });
   let st = (() => {
     const p = set.pos.flash;
     if (!p || typeof p !== 'object' || !Array.isArray(p.queue)) return fresh();
@@ -34,7 +35,7 @@ export function renderFlashcard(el, ctx, idx) {
       <div class="bar"><a href="#/" class="back">← 세트 목록</a><span>${st.round}라운드 끝</span></div>
       <section class="done">
         <h2>${st.round}라운드 끝</h2>
-        <p>모름으로 넘긴 ${again.length}개를 다시 볼게요.</p>
+        <p>덮은 채 넘긴 ${again.length}개를 다시 볼게요.</p>
         <div class="stack">
           <button class="btn primary" id="next" type="button">${st.round + 1}라운드 시작</button>
           <a class="btn ghost" href="#/">세트 목록</a>
@@ -111,19 +112,12 @@ export function renderFlashcard(el, ctx, idx) {
       cover.style.transition = '';
       cover.style.transform = '';
       cover.classList.toggle('open', open);
-      const manual = st.manual[w.id];
-      verdict.textContent = manual
-        ? `★ 직접 표시: ${manual === 'unknown' ? '모름' : '앎'}으로 넘어가요`
-        : open
-          ? '이대로 넘기면 앎 · 다음 라운드에서 빠져요'
-          : '';
+      verdict.textContent = open ? '이대로 넘기면 다음 라운드에서 빠져요' : '';
     };
     setCover(coverOpen);
 
     const forward = () => {
-      const result = st.manual[w.id] || (coverOpen ? 'known' : 'unknown');
-      store.setStatus(w, result);
-      st.results[w.id] = result;
+      st.results[w.id] = coverOpen ? 'known' : 'again';
       const go = () => {
         st.i++;
         save();
@@ -209,11 +203,9 @@ export function renderFlashcard(el, ctx, idx) {
       e.stopPropagation();
       const next = store.status(w) === 'unknown' ? 'known' : 'unknown';
       store.setStatus(w, next);
-      st.manual[w.id] = next;
       const star = e.currentTarget;
       star.classList.toggle('on', next === 'unknown');
       star.setAttribute('aria-pressed', String(next === 'unknown'));
-      setCover(coverOpen);
     };
 
     card.focus({ preventScroll: true });
