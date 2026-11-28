@@ -1,0 +1,231 @@
+{
+  "id": "sample",
+  "title": "예시 덱 (실제 단어로 바꿀 것)",
+  "words": [
+    {
+      "id": "sample:37:construe",
+      "term": "construe",
+      "meaning": "해석하다",
+      "answers": [
+        "construed"
+      ],
+      "phrase": "it can be construed in different ways",
+      "surface": "construed",
+      "phraseKo": "여러 방식으로 해석될 수 있다",
+      "passage": "37",
+      "sentence": 3,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:20:mitigate",
+      "term": "mitigate",
+      "meaning": "완화하다",
+      "answers": [
+        "mitigate"
+      ],
+      "phrase": "steps to mitigate the risk",
+      "surface": "mitigate",
+      "phraseKo": "위험을 줄이기 위한 조치",
+      "passage": "20",
+      "sentence": 2,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:22:inevitable",
+      "term": "inevitable",
+      "meaning": "피할 수 없는",
+      "answers": [
+        "inevitable"
+      ],
+      "phrase": "an inevitable part of growing up",
+      "surface": "inevitable",
+      "phraseKo": "자라면서 피할 수 없는 일",
+      "passage": "22",
+      "sentence": 4,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:31:be-called-upon-to",
+      "term": "be called upon to",
+      "meaning": "~하도록 요구받다",
+      "answers": [
+        "called upon to",
+        "be called upon to"
+      ],
+      "phrase": "experts are called upon to explain it",
+      "surface": "called upon to",
+      "phraseKo": "전문가들이 그것을 설명하도록 요구받는다",
+      "passage": "31",
+      "sentence": 1,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:24:deliberate",
+      "term": "deliberate",
+      "meaning": "의도적인",
+      "answers": [
+        "deliberate"
+      ],
+      "phrase": "a deliberate attempt to mislead",
+      "surface": "deliberate",
+      "phraseKo": "속이려는 의도적인 시도",
+      "passage": "24",
+      "sentence": 5,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:33:compensate-for",
+      "term": "compensate for",
+      "meaning": "~을 보상하다",
+      "answers": [
+        "compensate for"
+      ],
+      "phrase": "to compensate for the loss",
+      "surface": "compensate for",
+      "phraseKo": "손실을 메우기 위해",
+      "passage": "33",
+      "sentence": 2,
+      "initial": "unknown"
+    },
+    {
+      "id": "sample:38:ambiguous",
+      "term": "ambiguous",
+      "meaning": "모호한",
+      "answers": [
+        "ambiguous"
+      ],
+      "phrase": "the results remain ambiguous",
+      "surface": "ambiguous",
+      "phraseKo": "결과는 여전히 모호하다",
+      "passage": "38",
+      "sentence": 6,
+      "initial": "known"
+    },
+    {
+      "id": "sample:21:abundant",
+      "term": "abundant",
+      "meaning": "풍부한",
+      "answers": [
+        "abundant"
+      ],
+      "phrase": "abundant evidence supports this view",
+      "surface": "abundant",
+      "phraseKo": "많은 증거가 이 견해를 뒷받침한다",
+      "passage": "21",
+      "sentence": 3,
+      "initial": "known"
+    },
+    {
+      "id": "sample:29:perceive",
+      "term": "perceive",
+      "meaning": "인식하다",
+      "answers": [
+        "perceive"
+      ],
+      "phrase": "how we perceive the world",
+      "surface": "perceive",
+      "phraseKo": "우리가 세상을 인식하는 방식",
+      "passage": "29",
+      "sentence": 1,
+      "initial": "known"
+    },
+    {
+      "id": "sample:35:attribute",
+      "term": "attribute",
+      "meaning": "~의 탓으로 돌리다",
+      "answers": [
+        "attributed"
+      ],
+      "phrase": "they attributed their success to luck",
+      "surface": "attributed",
+      "phraseKo": "그들은 성공을 운 덕분으로 돌렸다",
+      "passage": "35",
+      "sentence": 4,
+      "initial": "known"
+    },
+    {
+      "id": "sample:40:sustain",
+      "term": "sustain",
+      "meaning": "유지하다",
+      "answers": [
+        "sustain"
+      ],
+      "phrase": "hard to sustain over time",
+      "surface": "sustain",
+      "phraseKo": "오래 유지하기 어려운",
+      "passage": "40",
+      "sentence": 2,
+      "initial": "known"
+    },
+    {
+      "id": "sample:34:contradict",
+      "term": "contradict",
+      "meaning": "모순되다",
+      "answers": [
+        "contradict"
+      ],
+      "phrase": "the data contradict this claim",
+      "surface": "contradict",
+      "phraseKo": "자료가 이 주장과 어긋난다",
+      "passage": "34",
+      "sentence": 5,
+      "initial": "known"
+    },
+    {
+      "id": "sample:19:reluctant",
+      "term": "reluctant",
+      "meaning": "꺼리는",
+      "answers": [
+        "reluctant"
+      ],
+      "phrase": "reluctant to admit the mistake",
+      "surface": "reluctant",
+      "phraseKo": "실수를 인정하기 꺼리는",
+      "passage": "19",
+      "sentence": 1,
+      "initial": "known"
+    },
+    {
+      "id": "sample:36:diminish",
+      "term": "diminish",
+      "meaning": "줄어들다",
+      "answers": [
+        "diminishes"
+      ],
+      "phrase": "the effect diminishes with age",
+      "surface": "diminishes",
+      "phraseKo": "효과는 나이가 들면서 줄어든다",
+      "passage": "36",
+      "sentence": 3,
+      "initial": "known"
+    },
+    {
+      "id": "sample:39:inherent",
+      "term": "inherent",
+      "meaning": "내재된",
+      "answers": [
+        "inherent"
+      ],
+      "phrase": "risks inherent in the system",
+      "surface": "inherent",
+      "phraseKo": "체계 자체에 들어 있는 위험",
+      "passage": "39",
+      "sentence": 2,
+      "initial": "known"
+    },
+    {
+      "id": "sample:23:emerge",
+      "term": "emerge",
+      "meaning": "나타나다",
+      "answers": [
+        "emerge"
+      ],
+      "phrase": "new patterns began to emerge",
+      "surface": "emerge",
+      "phraseKo": "새로운 패턴이 나타나기 시작했다",
+      "passage": "23",
+      "sentence": 6,
+      "initial": "known"
+    }
+  ]
+}

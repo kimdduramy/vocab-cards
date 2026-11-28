@@ -1,0 +1,5 @@
+{
+  "decks": [
+    { "id": "sample", "title": "예시 덱 (실제 단어로 바꿀 것)", "file": "decks/sample.json" }
+  ]
+}
